@@ -1,3 +1,4 @@
+import type { StackItem } from './StackSummary'
 import memori from '../imports/memori_sd.webp'
 import assistant from '../imports/mari_tanya.png'
 import school from '../imports/website_sekolah.webp'
@@ -42,7 +43,7 @@ export type CaseStudy = {
   description: string
   result: string
   check?: string
-  stack: [string, string][]
+  stack: [StackItem[], string][]
   repo?: string
   demo?: string
 }
@@ -60,8 +61,8 @@ export const projects: Project[] = [
     description: 'I arranged class memories along a timeline, added a photo archive and gave families a guestbook. I separated the static pages from the messages that visitors add.',
     result: '150+ people visited the yearbook at the same time on graduation day.',
     stack: [
-      ['HTML, CSS & JavaScript', 'The browser renders the timeline and handles album navigation.'],
-      ['Cloud Firestore', 'The guestbook reads and saves messages independently of the photo archive.'],
+      [['HTML', 'CSS', 'JavaScript'], 'The browser renders the timeline and handles album navigation.'],
+      [['Cloud Firestore'], 'The guestbook reads and saves messages independently of the photo archive.'],
     ],
     repo: 'memori-esdeh', demo: 'https://ojannnn-prog.github.io/memori-esdeh/',
   },
@@ -72,8 +73,8 @@ export const projects: Project[] = [
     result: '23 published projects, including 10 storefronts, 9 personal pages and 4 games.',
     check: 'Filter the exhibition to games. All four should open as playable projects from the gallery.',
     stack: [
-      ['Next.js & TypeScript', 'A typed project catalog connects each listing to the original student work.'],
-      ['React & Tailwind CSS', 'Search and category filters update the gallery on phones and desktops.'],
+      [['Next.js', 'TypeScript'], 'A typed project catalog connects each listing to the original student work.'],
+      [['React', 'Tailwind CSS'], 'Search and category filters update the gallery on phones and desktops.'],
     ],
     repo: 'showcase-ekskul-tik', demo: 'https://exhibition-ekskultik.vercel.app/',
   },
@@ -84,9 +85,9 @@ export const projects: Project[] = [
     result: 'Teachers can run tests of 5 to 50 questions and students can resume the same attempt.',
     check: 'In a practice exam, answer two questions, wait for autosave and reload. The answers and question order should stay the same, and the timer should keep counting down.',
     stack: [
-      ['Next.js & TypeScript', 'The server prepares each exam and the interface tracks time and answered questions.'],
-      ['Prisma & Neon PostgreSQL', 'Each attempt stores its question order and autosaved responses.'],
-      ['jsPDF', 'Teachers can export results for their records.'],
+      [['Next.js', 'TypeScript'], 'The server prepares each exam and the interface tracks time and answered questions.'],
+      [['Prisma', 'Neon PostgreSQL'], 'Each attempt stores its question order and autosaved responses.'],
+      [['jsPDF'], 'Teachers can export results for their records.'],
     ],
     repo: 'cbt-websdn231sukaasih', demo: 'https://cbt-websdn231sukaasih.vercel.app/',
   },
@@ -96,9 +97,9 @@ export const projects: Project[] = [
     description: 'I designed a cover around their portrait and paired script lettering with a serif date. I connected personalized links to guest records and provided a general greeting for visitors without a named link.',
     result: 'Guests can open a personalized invitation, confirm attendance and leave a message.',
     stack: [
-      ['Next.js & TypeScript', 'Each invitation link resolves to the appropriate guest or a general welcome.'],
-      ['Framer Motion', 'The cover opens into the event details.'],
-      ['Drizzle & Neon PostgreSQL', 'Guest records, RSVP responses and wishes share a relational database.'],
+      [['Next.js', 'TypeScript'], 'Each invitation link resolves to the appropriate guest or a general welcome.'],
+      [['Framer Motion'], 'The cover opens into the event details.'],
+      [['Drizzle', 'Neon PostgreSQL'], 'Guest records, RSVP responses and wishes share a relational database.'],
     ],
     repo: 'undangan_digital_ErnaAndri', demo: 'https://wedding-of-ernaandri.vercel.app/',
   },
@@ -108,8 +109,8 @@ export const projects: Project[] = [
     description: 'I set the name in serif capitals, placed a crown above the wordmark and tested light and dark combinations. I carried the same alignment and color contrast across the bag layouts.',
     result: 'One visual identity across the logo, packaging and launch graphics.',
     stack: [
-      ['Wordmark', 'A centered crown and serif letters keep the silhouette recognizable.'],
-      ['Packaging', 'Black, gold and ivory versions give the label contrast on different bags.'],
+      [['Wordmark'], 'A centered crown and serif letters keep the silhouette recognizable.'],
+      [['Packaging'], 'Black, gold and ivory versions give the label contrast on different bags.'],
     ],
   },
   {
@@ -118,9 +119,9 @@ export const projects: Project[] = [
     description: 'I streamed each reply through a server route and updated the active conversation as text arrived. I kept each thread’s messages together and added a sidebar for moving between them.',
     result: 'Replies appear as they arrive, with a separate history for each conversation.',
     stack: [
-      ['React & TypeScript', 'The sidebar selects a conversation and the message pane renders its history.'],
-      ['Next.js & OpenRouter', 'A server route sends the conversation to the model provider.'],
-      ['Web Streams API', 'The response reaches the browser in chunks.'],
+      [['React', 'TypeScript'], 'The sidebar selects a conversation and the message pane renders its history.'],
+      [['Next.js', 'OpenRouter'], 'A server route sends the conversation to the model provider.'],
+      [['Web Streams API'], 'The response reaches the browser in chunks.'],
     ],
     repo: 'ai-chatbot', demo: 'https://mari-tanya-v1.vercel.app/',
   },
@@ -130,9 +131,9 @@ export const projects: Project[] = [
     description: 'I organized lessons into 50 chapters with fill-in-the-blank exercises and sentence-building quizzes. I added word lookup inside the lesson and saved progress between visits.',
     result: '250 activities across 50 chapters, with 100 lessons, 100 exercises and 50 quizzes.',
     stack: [
-      ['Next.js & React', 'Lesson screens switch between reading, typing and arranging words.'],
-      ['Drizzle & Neon PostgreSQL', 'The app stores progress for each learner.'],
-      ['Free Dictionary API', 'Students can look up unfamiliar words without leaving the lesson.'],
+      [['Next.js', 'React'], 'Lesson screens switch between reading, typing and arranging words.'],
+      [['Drizzle', 'Neon PostgreSQL'], 'The app stores progress for each learner.'],
+      [['Free Dictionary API'], 'Students can look up unfamiliar words without leaving the lesson.'],
     ],
     repo: 'english-web', demo: 'https://lingocerdas.vercel.app/',
   },
@@ -142,9 +143,9 @@ export const projects: Project[] = [
     description: 'I put the cover, contents, price and add button together on each listing. I carried the same high-contrast layout into the cart so people could review their selection.',
     result: 'Shoppers can compare digital products and add them to a shared cart from the catalog.',
     stack: [
-      ['Next.js & Supabase', 'The storefront connects the catalog and account screens to the backend.'],
-      ['Zustand', 'A shared cart state keeps selections and the item count in sync.'],
-      ['Xendit', 'The checkout uses a payment integration for digital orders.'],
+      [['Next.js', 'Supabase'], 'The storefront connects the catalog and account screens to the backend.'],
+      [['Zustand'], 'A shared cart state keeps selections and the item count in sync.'],
+      [['Xendit'], 'The checkout uses a payment integration for digital orders.'],
     ],
     repo: 'gumclone', demo: 'https://gumclone.vercel.app/',
   },
@@ -155,9 +156,9 @@ export const projects: Project[] = [
     result: 'Web and Android tools for 3 sixth-grade classes, with 10 automated tests for access and layout.',
     check: 'When a teacher switches from the class list to a PDF report, the same class restrictions must apply. I test access with separate teacher roles.',
     stack: [
-      ['Next.js & Prisma', 'Server-side checks limit teachers to their assigned classes.'],
-      ['PostgreSQL', 'A serializable transaction keeps the quiz history and reward decision together.'],
-      ['Capacitor & Playwright', 'Capacitor packages the Android app. Tests cover desktop Chrome and an emulated Pixel 7.'],
+      [['Next.js', 'Prisma'], 'Server-side checks limit teachers to their assigned classes.'],
+      [['PostgreSQL'], 'A serializable transaction keeps the quiz history and reward decision together.'],
+      [['Capacitor', 'Playwright'], 'Capacitor packages the Android app. Tests cover desktop Chrome and an emulated Pixel 7.'],
     ],
     repo: 'absen_sd', demo: 'https://absen-sd.vercel.app/',
   },
@@ -167,9 +168,9 @@ export const projects: Project[] = [
     description: 'I built a portal where students can switch between Indonesian and English, check in with a QR code and take quizzes. Teachers can export progress reports for grades five and six.',
     result: 'A bilingual portal connects attendance, quizzes and PDF progress reports.',
     stack: [
-      ['Next.js & React', 'The portal presents the same coursework in two languages.'],
-      ['Prisma & PostgreSQL', 'Attendance and quiz records link to individual learners.'],
-      ['GitHub Actions', 'An automated workflow builds the Android app.'],
+      [['Next.js', 'React'], 'The portal presents the same coursework in two languages.'],
+      [['Prisma', 'PostgreSQL'], 'Attendance and quiz records link to individual learners.'],
+      [['GitHub Actions'], 'An automated workflow builds the Android app.'],
     ],
     repo: 'lms-ekskultik', demo: 'https://lms-ekskultik.vercel.app/',
   },
@@ -180,9 +181,9 @@ export const projects: Project[] = [
     result: 'One application form produces both an editable spreadsheet and a printable roster.',
     check: 'If a family submits twice while the first application is pending, only one entry should appear on the roster for that phone number.',
     stack: [
-      ['Next.js, React Hook Form & Zod', 'The form checks required fields and shows families what to correct.'],
-      ['Prisma & PostgreSQL', 'The server looks up pending applications before accepting a submission.'],
-      ['XLSX & jsPDF', 'Staff can download the roster as Excel or PDF.'],
+      [['Next.js', 'React Hook Form', 'Zod'], 'The form checks required fields and shows families what to correct.'],
+      [['Prisma', 'PostgreSQL'], 'The server looks up pending applications before accepting a submission.'],
+      [['XLSX', 'jsPDF'], 'Staff can download the roster as Excel or PDF.'],
     ],
     repo: 'form-daftar-ekskulTIK', demo: 'https://form-daftar-ekskultik.vercel.app/',
   },
@@ -192,9 +193,9 @@ export const projects: Project[] = [
     description: 'I built a live preview around the dimensions of a physical card. Students can check their name and photo as they enter them, then look up their card again for a reprint.',
     result: 'Students can preview and print a standard 85.6 × 54 mm membership card.',
     stack: [
-      ['Next.js', 'The form and membership lookup share the same card layout.'],
-      ['Prisma & Neon PostgreSQL', 'The database keeps membership details available for reprints.'],
-      ['html-to-image & jsPDF', 'The preview becomes an image inside a card-sized PDF.'],
+      [['Next.js'], 'The form and membership lookup share the same card layout.'],
+      [['Prisma', 'Neon PostgreSQL'], 'The database keeps membership details available for reprints.'],
+      [['html-to-image', 'jsPDF'], 'The preview becomes an image inside a card-sized PDF.'],
     ],
     repo: 'form-kta', demo: 'https://form-kta-ekskul.vercel.app/',
   },
@@ -204,8 +205,8 @@ export const projects: Project[] = [
     description: 'I organized the site around the questions families ask at the school office. Parents can explore programs, see examples of student work and choose the right contact for a follow-up.',
     result: 'Families can reach staff through two WhatsApp channels from the school website.',
     stack: [
-      ['React & React Router', 'Each school program has a route families can share directly.'],
-      ['Vite', 'The build bundles the interface and static assets for deployment.'],
+      [['React', 'React Router'], 'Each school program has a route families can share directly.'],
+      [['Vite'], 'The build bundles the interface and static assets for deployment.'],
     ],
     repo: 'website-sdn231sukaasih', demo: 'https://website-sdn231sukaasih.vercel.app/',
   },
@@ -215,8 +216,8 @@ export const projects: Project[] = [
     description: 'I built an admin panel where staff can add a video link and assign a category. The public library reads those entries and opens each video from its original host.',
     result: 'Staff can publish and recategorize films without a code change or a second upload.',
     stack: [
-      ['JavaScript', 'The catalog turns video links into embedded Drive and YouTube players.'],
-      ['Neon PostgreSQL', 'The admin panel and public library share the same film and category records.'],
+      [['JavaScript'], 'The catalog turns video links into embedded Drive and YouTube players.'],
+      [['Neon PostgreSQL'], 'The admin panel and public library share the same film and category records.'],
     ],
     repo: 'sdnflix-web', demo: 'https://sdnflix-web.vercel.app/',
   },
@@ -226,8 +227,8 @@ export const projects: Project[] = [
     description: 'I connected the name and class fields to a live certificate preview. The export uses those same fields to name the file so teachers can sort a batch after printing.',
     result: 'Teachers can check each certificate and export it in landscape A4 or F4.',
     stack: [
-      ['Node.js & Express', 'The server delivers the form and certificate assets.'],
-      ['JavaScript & html2pdf.js', 'The browser updates the preview and creates the PDF at the selected paper size.'],
+      [['Node.js', 'Express'], 'The server delivers the form and certificate assets.'],
+      [['JavaScript', 'html2pdf.js'], 'The browser updates the preview and creates the PDF at the selected paper size.'],
     ],
     repo: 'sertifikat-tik-app', demo: 'https://sertifikat-tik-app.vercel.app/',
   },
@@ -237,9 +238,9 @@ export const projects: Project[] = [
     description: 'I used short Indonesian prompts and large controls for daily entries. Each log belongs to a calendar date, so people can revisit a day or see a month of entries together.',
     result: 'A daily log becomes a monthly chart and a downloadable PDF.',
     stack: [
-      ['Vite & JavaScript', 'The interface handles check-ins and month selection.'],
-      ['Firebase Auth & Firestore', 'An anonymous account links each person to their dated entries.'],
-      ['Chart.js & html2pdf.js', 'The monthly view plots the entries and exports a report.'],
+      [['Vite', 'JavaScript'], 'The interface handles check-ins and month selection.'],
+      [['Firebase Auth', 'Firestore'], 'An anonymous account links each person to their dated entries.'],
+      [['Chart.js', 'html2pdf.js'], 'The monthly view plots the entries and exports a report.'],
     ],
     repo: 'poop-tracker', demo: 'https://poop-tracker-app-bice.vercel.app/',
   },
@@ -249,8 +250,8 @@ export const projects: Project[] = [
     description: 'I paired illustrated situations with short instructions and gave the main action the largest type on each poster.',
     result: 'A series of school posters on reducing plastic waste and preventing bullying.',
     stack: [
-      ['Illustration', 'Familiar scenes give children a way into each subject.'],
-      ['Print layout', 'The headline reads from a distance. Smaller tips reward a closer look.'],
+      [['Illustration'], 'Familiar scenes give children a way into each subject.'],
+      [['Print layout'], 'The headline reads from a distance. Smaller tips reward a closer look.'],
     ],
   },
   {
@@ -259,8 +260,8 @@ export const projects: Project[] = [
     description: 'I laid out the front and back separately, adjusted the contrast for each fabric color and checked how the graphics sat on a shirt mockup.',
     result: 'Coordinated front and back graphics for school activity shirts.',
     stack: [
-      ['Lettering', 'The size and spacing follow the available print area on each side.'],
-      ['Mockups', 'Color variations show how each graphic sits against the fabric.'],
+      [['Lettering'], 'The size and spacing follow the available print area on each side.'],
+      [['Mockups'], 'Color variations show how each graphic sits against the fabric.'],
     ],
   },
   {
@@ -269,8 +270,8 @@ export const projects: Project[] = [
     description: 'I made the event name and date the first things a parent sees. For holiday posts I gave the illustration more room and kept the greeting short.',
     result: 'A school Instagram series covering announcements, events and holidays.',
     stack: [
-      ['Typography', 'Different type sizes separate the date, event name and supporting details.'],
-      ['Composition', 'Space around the main subject keeps the post legible in a phone feed.'],
+      [['Typography'], 'Different type sizes separate the date, event name and supporting details.'],
+      [['Composition'], 'Space around the main subject keeps the post legible in a phone feed.'],
     ],
   },
 ]
@@ -283,9 +284,9 @@ export const archive: CaseStudy[] = [
     result: 'Sports club schedules, QR attendance and printable invoices.',
     check: 'Two scans for one member in the same session should count as one check-in. A scan for a different class should count separately.',
     stack: [
-      ['Next.js', 'Staff manage sessions, rosters and QR check-ins.'],
-      ['Drizzle & Neon PostgreSQL', 'The server checks existing bookings and attendance records.'],
-      ['jsPDF', 'The billing view generates downloadable invoices.'],
+      [['Next.js'], 'Staff manage sessions, rosters and QR check-ins.'],
+      [['Drizzle', 'Neon PostgreSQL'], 'The server checks existing bookings and attendance records.'],
+      [['jsPDF'], 'The billing view generates downloadable invoices.'],
     ],
   },
   {
@@ -294,8 +295,8 @@ export const archive: CaseStudy[] = [
     description: 'I cached the model for repeat visits and built a slider to inspect the original and cutout side by side before saving a transparent PNG.',
     result: 'Background removal that processes photos directly in the browser.',
     stack: [
-      ['Next.js & TypeScript', 'The editor connects file selection, comparison and export.'],
-      ['@imgly/background-removal', 'The ISNet model separates the subject from the background locally.'],
+      [['Next.js', 'TypeScript'], 'The editor connects file selection, comparison and export.'],
+      [['@imgly/background-removal'], 'The ISNet model separates the subject from the background locally.'],
     ],
   },
   {
@@ -304,9 +305,9 @@ export const archive: CaseStudy[] = [
     description: 'I arranged the events into seven stops. Each opens a gallery that students can browse on a phone before continuing the tour.',
     result: 'A 3D tour of seven school orientation stops.',
     stack: [
-      ['Vite & React', 'React coordinates the current stop and its photo gallery.'],
-      ['Three.js & React Three Fiber', 'The scene places interactive stops in 3D space.'],
-      ['GSAP', 'Transitions guide the visitor between stops.'],
+      [['Vite', 'React'], 'React coordinates the current stop and its photo gallery.'],
+      [['Three.js', 'React Three Fiber'], 'The scene places interactive stops in 3D space.'],
+      [['GSAP'], 'Transitions guide the visitor between stops.'],
     ],
   },
 ]

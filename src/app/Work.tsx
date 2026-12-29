@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, ChevronDown, Download, Github, LayoutGrid, List, X } from 'lucide-react'
 import { archive, documents, profiles, projects, type CaseStudy, type Project } from './portfolio'
 import { useGalleryMotion, useDialogMotion } from './motion'
+import { StackSummary } from './StackSummary'
 
 function Dialog({ title, onDismiss, children }: {
   title: string
@@ -56,6 +57,8 @@ export function ResumeButton() {
   )
 }
 
+const stackLabels = new Intl.ListFormat('en', { style: 'short' })
+
 function ProjectDialog({ project, onDismiss }: { project: CaseStudy, onDismiss: () => void }) {
   const host = project.demo && (new URL(project.demo).hostname.endsWith('.vercel.app') ? 'Vercel' : 'GitHub Pages')
   return (
@@ -74,8 +77,8 @@ function ProjectDialog({ project, onDismiss }: { project: CaseStudy, onDismiss: 
       {project.check && <div className="case-check"><h3>How to check it</h3><p>{project.check}</p></div>}
       <h3>{project.repo ? 'Tech stack' : 'Design decisions'}</h3>
       <ul className="stack">
-        {project.stack.map(([name, role]) => (
-          <li key={name}><strong>{name}</strong><p>{role}</p></li>
+        {project.stack.map(([items, role]) => (
+          <li key={items[0]}><strong>{stackLabels.format(items)}</strong><p>{role}</p></li>
         ))}
         {host && <li><strong>Deployment</strong><p>{host}</p></li>}
       </ul>
@@ -120,6 +123,7 @@ function ProjectEntry({ project, onOpen }: { project: Project, onOpen: () => voi
         aria-label={project.demo ? 'Visit ' + project.title : 'View ' + project.title + ' on Behance'}>
         {project.demo ? 'Live site' : 'Behance'} <ArrowUpRight size={17} aria-hidden="true" />
       </a>
+      <StackSummary stack={project.stack} />
     </article>
   )
 }
@@ -175,6 +179,7 @@ export function Work() {
               </button>
               <a href={profiles.GitHub + '/' + item.repo} target="_blank" rel="noreferrer"
                 aria-label={'View ' + item.title + ' on GitHub'}><Github size={19} /><ArrowUpRight size={17} /></a>
+              <StackSummary stack={item.stack} />
             </div>
           ))}
         </details>
