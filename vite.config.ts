@@ -17,6 +17,16 @@ function figmaAssetResolver() {
 }
 
 export default defineConfig({
+  build: {
+    rollupOptions: {
+      output: {
+        assetFileNames: ({ names }) =>
+          names.some(name => name.endsWith('.pdf'))
+            ? 'resume/[name][extname]'
+            : 'assets/[name]-[hash][extname]',
+      },
+    },
+  },
   plugins: [
     figmaAssetResolver(),
     // The React and Tailwind plugins are both required for Make, even if
