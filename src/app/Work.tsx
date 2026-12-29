@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowUpRight, ChevronDown, Download, Github, X } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Download, Github, LayoutGrid, List, X } from 'lucide-react'
 import { archive, documents, profiles, projects, type Project } from './portfolio'
+import { useGalleryMotion, useDialogMotion } from './motion'
 
 function Dialog({ title, onDismiss, children }: {
   title: string
@@ -17,6 +18,7 @@ function Dialog({ title, onDismiss, children }: {
       if (opener instanceof HTMLElement) opener.focus({ preventScroll: true })
     }
   }, [])
+  useDialogMotion(dialog)
 
   return (
     <dialog ref={dialog} aria-label={title} onCancel={e => { e.preventDefault(); onDismiss() }}
@@ -70,39 +72,76 @@ function ProjectDialog({ project, onDismiss }: { project: Project, onDismiss: ()
   )
 }
 
-const filters = ['Featured', 'Web apps', 'Graphic design'] as const
+const categories = {
+  Featured: projects.filter(project => project.featured),
+  'Web apps': projects.filter(project => project.repo),
+  'Graphic design': projects.filter(project => !project.repo),
+}
+type Category = keyof typeof categories
+const filters = Object.keys(categories) as Category[]
+
+function ProjectEntry({ project, onOpen }: { project: Project, onOpen: () => void }) {
+  return (
+    <article className="project">
+      <button className="project-open" onClick={onOpen} aria-haspopup="dialog"
+        aria-label={'Details for ' + project.title}>
+        <span className="cover" style={{backgroundColor: project.color}}>
+          <img src={project.image} alt="" width="960" height="540" loading="lazy" />
+        </span>
+        <span className="caption">
+          <strong>{project.title}</strong>
+          <small>{project.type}</small>
+        </span>
+      </button>
+      <a className="live-link" href={project.demo ?? profiles.Behance}
+        target="_blank" rel="noreferrer"
+        aria-label={project.demo ? 'Visit ' + project.title : 'View ' + project.title + ' on Behance'}>
+        {project.demo ? 'Live site' : 'Behance'} <ArrowUpRight size={17} aria-hidden="true" />
+      </a>
+    </article>
+  )
+}
 
 export function Work() {
-  const [filter, setFilter] = useState<typeof filters[number]>('Featured')
+  const [filter, setFilter] = useState<Category>('Featured')
+  const [list, setList] = useState(false)
   const [current, setCurrent] = useState<Project | null>(null)
-  const visible = projects.filter(project => {
-    if (filter === 'Featured') return project.featured
-    return filter === 'Web apps' ? project.repo : !project.repo
-  })
+  const webFilter = useRef<HTMLButtonElement>(null)
+  const gallery = useRef<HTMLDivElement>(null)
+  useGalleryMotion(gallery, filter, list)
+
+  function showAllApps() {
+    setFilter('Web apps')
+    webFilter.current?.focus({ preventScroll: true })
+    document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' })
+  }
 
   return (
     <section id="projects" className="wrap section">
       <div className="work-header">
         <h2>Selected <em>work.</em></h2>
-        <div role="group" aria-label="Filter projects" className="filters">
-          {filters.map(label => (
-            <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}>{label}</button>
-          ))}
+        <div className="work-controls">
+          <div role="group" aria-label="Filter projects" className="filters">
+            {filters.map(label => (
+              <button key={label} aria-pressed={filter === label} onClick={() => setFilter(label)}
+                ref={label === 'Web apps' ? webFilter : null}>{label}<sup aria-hidden="true">{categories[label].length}</sup></button>
+            ))}
+          </div>
+          <div role="group" aria-label="Project layout" className="layouts">
+            <button aria-label="Grid view" aria-pressed={!list} onClick={() => setList(false)}><LayoutGrid size={19} /></button>
+            <button aria-label="List view" aria-pressed={list} onClick={() => setList(true)}><List size={21} /></button>
+          </div>
         </div>
       </div>
-      <div className="gallery">
-        {visible.map(project => (
-          <button className="project" key={project.title} onClick={() => setCurrent(project)} aria-haspopup="dialog">
-            <span className="cover" style={{backgroundColor: project.color}}>
-              <img src={project.image} alt="" width="960" height="540" loading="lazy" />
-            </span>
-            <span className="caption">
-              <span><strong>{project.title}</strong><small>{project.type}</small></span>
-              <ArrowUpRight aria-hidden="true" />
-            </span>
-          </button>
+      <span className="sr-only" role="status">{categories[filter].length} projects in {filter}</span>
+      <div ref={gallery} className={list ? 'gallery list-view' : 'gallery'}>
+        {categories[filter].map(project => (
+          <ProjectEntry key={project.title} project={project} onOpen={() => setCurrent(project)} />
         ))}
       </div>
+      {filter === 'Featured' && (
+        <button className="button outline-button all-apps" onClick={showAllApps}>See all {categories['Web apps'].length} web apps</button>
+      )}
       {filter !== 'Graphic design' && (
         <details className="archive">
           <summary>More on GitHub <ChevronDown /></summary>

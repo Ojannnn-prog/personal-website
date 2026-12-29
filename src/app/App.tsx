@@ -5,6 +5,7 @@ import illustration from '../imports/fauzan.webp'
 import photo from '../imports/1783426278310_2.jpg.jpeg'
 import { email, profiles, skills } from './portfolio'
 import { ResumeButton, Work } from './Work'
+import { useIntroMotion, usePortraitMotion } from './motion'
 
 const links = { projects: 'Work', about: 'About', experience: 'Experience', skills: 'Skills' }
 
@@ -66,15 +67,21 @@ function Socials() {
 }
 
 function Hero() {
+  const intro = useRef<HTMLElement>(null)
+  const portrait = useRef<HTMLButtonElement>(null)
+  const [showPhoto, setShowPhoto] = useState(false)
+  useIntroMotion(intro)
+  usePortraitMotion(portrait, showPhoto)
+
   return (
-    <section className="wrap intro" aria-label="Introduction">
+    <section ref={intro} className="wrap intro" aria-label="Introduction">
       <div className="hero">
         <div className="pitch">
           <div className="greeting">
             <img src={photo} width="48" height="48" alt="Fauzan Zahtiyar" />
             <span>Hi, I’m <strong>Fauzan Zahtiyar</strong></span>
           </div>
-          <h1>Developer &amp;<br />
+          <h1><span>Developer &amp;</span><br />
             <em>Designer.
               <svg aria-hidden="true" viewBox="0 0 410 26" fill="currentColor">
                 <path d="M4 22Q119 -9 348 5Q383 7 405 13Q412 16 403 16Q191 1 7 25Q-2 26 4 22Z"/>
@@ -88,17 +95,19 @@ function Hero() {
             <ResumeButton />
           </div>
         </div>
-        <figure className="portrait">
-          <img src={illustration} width="1350" height="1013" alt="Illustration of Fauzan in a blue hoodie flashing a peace sign behind his laptop" />
-          <figcaption aria-hidden="true">That’s me!
+        <button className="portrait" ref={portrait} aria-label="Show Fauzan’s profile photo"
+          aria-pressed={showPhoto} onClick={() => setShowPhoto(!showPhoto)}>
+          <img className="drawing" src={illustration} width="1350" height="1013" alt="Illustration of Fauzan in a blue hoodie flashing a peace sign behind his laptop" />
+          <img className="portrait-photo" src={photo} width="1024" height="1024" alt="Fauzan Zahtiyar" />
+          <span className="annotation" aria-hidden="true">{showPhoto ? 'Back to art' : 'Click me!'}
             <svg viewBox="0 0 104 58" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M95 4C94 23 69 37 55 31C39 23 59 10 62 27C65 47 30 54 7 38M13 53L5 36L25 33"/>
+              <path pathLength="1" d="M95 4C94 23 69 37 55 31C39 23 59 10 62 27C65 47 30 54 7 38M13 53L5 36L25 33"/>
             </svg>
-          </figcaption>
+          </span>
           <svg aria-hidden="true" className="gesture" viewBox="0 0 80 70" fill="currentColor">
             <path d="M7 42Q2 13 7 8Q13 6 13 14L11 40Q10 48 7 42M24 43Q39 6 46 9Q52 11 44 21L28 45Q22 52 24 43M36 57Q72 35 74 42Q78 48 38 61Q28 62 36 57"/>
           </svg>
-        </figure>
+        </button>
       </div>
       <div className="intro-meta">
         <div className="location"><MapPin size={17} /> Bandung, Indonesia</div>

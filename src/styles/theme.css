@@ -84,14 +84,19 @@ nav a:hover, .socials a:hover { color: var(--blue) }
 .greeting { display: flex; gap: 12px; align-items: center; font-size: clamp(1.025rem, 1.5vw, 1.3rem); letter-spacing: -.035em; font-weight: 480 }
 .greeting img { width: 43px; border: 1px solid var(--line); border-radius: 50%; aspect-ratio: 1 }
 h1 { margin: 24px 0 max(35px, .52em) -.045em; font-size: min(14.8vw, 5.7rem); font-weight: 765; line-height: .99; letter-spacing: -.071em }
+h1 > span, h1 > em { display: inline-block }
 h1 em { position: relative; color: var(--blue); font-size: 1.07em; line-height: .96 }
-h1 em svg { position: absolute; width: 97%; left: 2%; bottom: -.13em; transform: rotate(-1deg); animation: draw .5s .12s backwards }
-@keyframes draw { from { clip-path: inset(0 100% 0 0) } to { clip-path: inset(0) } }
+h1 em svg { position: absolute; width: 97%; left: 2%; bottom: -.33em; transform: rotate(-1deg) }
 .pitch p { font-size: clamp(1.025rem, 1.45vw, 1.25rem); line-height: 1.52; max-width: 25em; letter-spacing: -.018em }
 .pitch .actions { margin-top: clamp(22px, 2.2vw, 34px) }
-.portrait { position: relative; width: min(100%, 430px); margin-inline: auto; color: var(--blue) }
-.portrait img { width: 116%; max-width: none; margin-left: -12.7%; height: auto }
-.portrait figcaption {
+.portrait { position: relative; width: min(100%, 430px); margin-inline: auto; color: var(--blue); text-align: left; transition: none }
+.drawing { width: 116%; max-width: none; margin-left: -12.7%; height: auto }
+.portrait-photo { position: absolute; width: 78%; top: 5%; left: 0; border-radius: 50%; visibility: hidden }
+.portrait[aria-pressed=true] .portrait-photo { visibility: visible }
+.portrait[aria-pressed=true] :is(.drawing, .gesture) { visibility: hidden }
+.portrait[aria-pressed=true] .annotation { left: 77%; top: 13%; font-size: clamp(1rem, 4.5vw, 1.65rem) }
+.portrait:hover .annotation, .portrait:focus-visible .annotation { text-decoration: underline; text-underline-offset: .13em }
+.annotation {
   position: absolute;
   top: 8%;
   left: 57%;
@@ -100,7 +105,7 @@ h1 em svg { position: absolute; width: 97%; left: 2%; bottom: -.13em; transform:
   transform: rotate(9deg);
   font: 600 clamp(1.15rem, 5.6vw, 1.6rem)/1 Caveat, cursive;
 }
-.portrait figcaption svg { width: 93%; margin: 6% 0 0 -3%; transform: rotate(-10deg) }
+.annotation svg { width: 93%; margin: 6% 0 0 -3%; transform: rotate(-10deg) }
 .gesture { position: absolute; top: 1%; left: 91%; width: 10%; transform: rotate(-9deg) }
 .intro-meta, .socials, .socials a, .location, .available, .footer-row, .footer-row > a { display: flex; align-items: center }
 .intro-meta {
@@ -121,21 +126,53 @@ h1 em svg { position: absolute; width: 97%; left: 2%; bottom: -.13em; transform:
 .socials a:hover svg { transform: translate(2px, -2px) }
 
 #projects { padding-top: clamp(48px, 5vw, 78px) }
-.work-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; margin-bottom: clamp(24px, 3vw, 44px) }
-.filters { display: flex; gap: clamp(16px, 2.2vw, 32px) }
+.work-header { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 18px 0; margin-bottom: clamp(24px, 3vw, 44px) }
+.work-controls { display: contents }
+.layouts { display: flex; gap: 2px; grid-area: 1 / 2 }
+.layouts button { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 10px; color: var(--muted) }
+.layouts button:hover { background: #e9e9e4; transform: translateY(-2px) }
+.layouts button[aria-pressed=true] { background: var(--ink); color: white }
+.filters { display: flex; gap: clamp(16px, 2.2vw, 32px); grid-column: 1 / -1 }
+.filters sup { margin-left: 4px; font-size: .68em; font-variant-numeric: tabular-nums }
 .filters button { font-size: clamp(.88rem, 1.2vw, 1rem); min-height: 44px; font-weight: 580; border-bottom: 2px solid transparent; color: var(--muted) }
 .filters button:hover { border-color: currentColor }
 .filters button[aria-pressed=true] { color: var(--blue); border-color: currentColor; font-weight: 700 }
 .gallery { display: grid; gap: clamp(30px, 3.25vw, 50px) clamp(20px, 2.4vw, 36px) }
-.project { display: block; text-align: left; min-width: 0 }
+.project { position: relative; min-width: 0 }
+.project-open { width: 100%; display: block; text-align: left }
 .cover { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1.54; border-radius: 16px; overflow: hidden }
 .cover img { max-width: 86%; width: auto; max-height: 81%; object-fit: contain; border-radius: 6px; box-shadow: 0 9px 22px #15142020; transition: transform .4s cubic-bezier(.2,.6,.4,1) }
-.caption { display: flex; align-items: center; justify-content: space-between; padding-top: 16px }
-.caption strong { font-size: clamp(1.28rem, 2vw, 1.65rem); letter-spacing: -.045em }
+.caption { display: block; padding: 16px 86px 0 0 }
+.caption strong { font-size: clamp(1.19rem, 1.9vw, 1.65rem); letter-spacing: -.045em; line-height: 1.2 }
 .caption small, .download small { display: block; font-size: .94rem; color: var(--muted) }
-.caption svg { transition: transform .2s }
-.project:hover .cover img, .project:focus-visible .cover img { transform: scale(1.05) }
-.project:hover .caption svg { transform: translate(2px,-2px); color: var(--blue) }
+.project-open:hover .cover img, .project-open:focus-visible .cover img { transform: scale(1.05) }
+.project-open:hover strong { color: var(--blue); text-decoration: underline; text-underline-offset: .13em }
+.live-link { display: inline-flex; position: absolute; bottom: 4px; right: 0; gap: 4px; align-items: center; justify-content: end; min-height: 44px; font-size: .88rem; font-weight: 650; color: var(--blue) }
+.live-link:hover { text-decoration: underline; text-underline-offset: 4px; transform: translateY(-2px) }
+.all-apps { display: flex; margin: 38px auto 0 }
+.gallery.list-view { grid-template-columns: 100%; gap: 0 }
+.list-view .project { border-bottom: 1px solid var(--line); display: flex; align-items: center; gap: 8px }
+.list-view .project:first-child { border-top: 1px solid var(--line) }
+.list-view .project-open { display: flex; align-items: center; gap: clamp(10px, 2vw, 28px); min-width: 0; padding: 16px 0 }
+.list-view .cover { width: clamp(64px, 11vw, 140px); flex-shrink: 0; border-radius: 8px }
+.list-view .cover img { border-radius: 2px }
+.list-view .caption { padding: 0; flex: 1 }
+.list-view .live-link { position: static; flex-shrink: 0 }
+@media (max-width: 639px) {
+  .work-header h2 { font-size: min(9.1vw, 2.7rem) }
+  .list-view .caption strong { font-size: 1rem }
+  .list-view .caption small { font-size: .8rem }
+  .list-view .live-link { font-size: .79rem; gap: 2px }
+  .list-view .project { gap: 4px }
+}
+@media (min-width: 640px) {
+  .list-view .caption { display: grid; align-items: center; grid-template-columns: 52% 1fr; gap: 12px }
+  .portrait[aria-pressed=true] .annotation { font-size: min(1.95vw, 1.65rem) }
+}
+@media (min-width: 900px) {
+  .work-header, .work-controls { display: flex; justify-content: space-between; align-items: center; gap: 24px }
+  .layouts { padding-left: 24px; border-left: 1px solid var(--line) }
+}
 .archive { border-block: 1px solid var(--line); margin-top: 40px }
 .archive summary, .archive a { display: flex; justify-content: space-between; gap: 12px; align-items: center; padding-block: 20px }
 .archive summary { font-size: 1.16rem; letter-spacing: -.025em; font-weight: 650; list-style: none }
@@ -197,7 +234,7 @@ footer p { color: #ddd; margin-top: 18px }
   .filters { gap: 13px }
   .download { gap: 6px }
   .download small { font-size: .78rem }
-  .portrait figcaption { font-size: 1rem }
+  .annotation { font-size: 1rem }
 }
 @media (min-width: 640px) {
   .gallery { grid-template-columns: repeat(2, minmax(0,1fr)) }
@@ -212,7 +249,7 @@ footer p { color: #ddd; margin-top: 18px }
   h1 { font-size: min(7.75vw, 6.7rem) }
   .pitch p { max-width: 93% }
   .portrait { width: 100% }
-  .portrait figcaption { font-size: 2.4vw }
+  .annotation { font-size: 2.4vw }
   .pitch .button { padding-inline: 12px; gap: 7px }
   .actions { gap: 9px }
   .split { grid-template-columns: 38% 1fr }
@@ -231,7 +268,7 @@ footer p { color: #ddd; margin-top: 18px }
   .pitch p { max-width: min(25em, 92%) }
   .pitch .button { padding-inline: clamp(18px, 1.9vw, 30px); min-height: clamp(50px, 4vw, 58px); gap: 11px }
   .actions { gap: 14px }
-  .portrait figcaption { font-size: min(2.25vw, 1.95rem) }
+  .annotation { font-size: min(2.25vw, 1.95rem) }
   .intro-meta, .footer-row { font-size: .95rem }
   .intro-meta { gap: 24px }
   .socials { gap: clamp(19px, 2.3vw, 36px) }
@@ -242,7 +279,7 @@ footer p { color: #ddd; margin-top: 18px }
 @media (min-width: 1080px) {
   .wrap { width: min(86%, 1220px) }
   h1 { font-size: min(7.42vw, 6.6rem); margin-top: 26px }
-  .portrait figcaption { font-size: min(2.12vw, 1.9rem) }
+  .annotation { font-size: min(2.12vw, 1.9rem) }
   .intro-meta { padding-block: 17px }
   dl div { display: grid; grid-template-columns: 32% 1fr; gap: 14px }
   dd { margin: 0 }

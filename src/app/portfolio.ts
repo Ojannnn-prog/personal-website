@@ -1,7 +1,15 @@
 import memori from '../imports/memori_sd.webp'
 import assistant from '../imports/mari_tanya.png'
 import school from '../imports/website_sekolah.webp'
-import showcase from '../imports/showcase.png'
+import showcase from '../imports/exhibition-ekskultik.webp'
+import attendance from '../imports/absen-sd.webp'
+import lms from '../imports/lms-ekskultik.webp'
+import exams from '../imports/cbt-websdn231sukaasih.webp'
+import english from '../imports/lingocerdas.webp'
+import wedding from '../imports/wedding-of-ernaandri.webp'
+import registration from '../imports/form-daftar-ekskultik.webp'
+import membership from '../imports/form-kta-ekskul.webp'
+import shop from '../imports/gumclone.webp'
 import films from '../imports/sdnflix.webp'
 import certificates from '../imports/sertifikat.png'
 import tracker from '../imports/poop_tracker.png'
@@ -47,7 +55,17 @@ export const projects: Project[] = [
   {
     title: 'Ekskul TIK', type: 'Student showcase', image: showcase, color: '#cbd8ff', featured: true,
     description: 'I taught web development and digital literacy to 40 students. I built this searchable gallery so families could try their 23 projects, including ten storefronts, nine personal pages and four games.',
-    tools: 'Next.js, TypeScript, Tailwind CSS', repo: 'showcase-ekskul-tik',
+    tools: 'Next.js, TypeScript, Tailwind CSS', repo: 'showcase-ekskul-tik', demo: 'https://exhibition-ekskultik.vercel.app/',
+  },
+  {
+    title: 'NextCBT', type: 'Online exams', image: exams, color: '#d2d9fa', featured: true,
+    description: 'I saved each student’s answers and randomized question order on the server so they could resume the same timed test after refreshing the page. Teachers can follow active sessions and export the scores.',
+    tools: 'Next.js, TypeScript, Prisma, Neon PostgreSQL', repo: 'cbt-websdn231sukaasih', demo: 'https://cbt-websdn231sukaasih.vercel.app/',
+  },
+  {
+    title: 'Erna & Andri', type: 'Wedding invitation', image: wedding, color: '#d7c7ed', featured: true,
+    description: 'I designed the invitation around a portrait of the couple. Guests open the cover to see the wedding details, with the date and names set in contrasting serif and script type.',
+    tools: 'Next.js, TypeScript, Framer Motion, Drizzle ORM', repo: 'undangan_digital_ErnaAndri', demo: 'https://wedding-of-ernaandri.vercel.app/',
   },
   {
     title: 'Prav Coffee', type: 'Visual identity & packaging', image: prav, color: '#d5e2e3', featured: true,
@@ -58,6 +76,36 @@ export const projects: Project[] = [
     title: 'Mari Tanya', type: 'AI chat assistant', image: assistant, color: '#c4c1d7', featured: true,
     description: 'I streamed replies to the chat window as they arrived and gave each conversation its own history. Readers can switch threads in the sidebar without losing their place.',
     tools: 'Next.js, TypeScript, OpenRouter, Web Streams API', repo: 'ai-chatbot', demo: 'https://mari-tanya-v1.vercel.app/',
+  },
+  {
+    title: 'LingoCerdas', type: 'English learning app', image: english, color: '#c6e8d5',
+    description: 'I built 250 activities across 50 chapters for fifth and sixth graders. Students can look up a word as they go and come back to the lesson where they left off.',
+    tools: 'Next.js, Drizzle ORM, PostgreSQL, Free Dictionary API', repo: 'english-web', demo: 'https://lingocerdas.vercel.app/',
+  },
+  {
+    title: 'Gumclone', type: 'Digital storefront', image: shop, color: '#f6d3e0',
+    description: 'I designed a storefront for downloadable products. Each listing pairs a cover image with a short description, a price in rupiah and a button to add the item to the cart.',
+    tools: 'Next.js, Supabase, Zustand, Xendit', repo: 'gumclone', demo: 'https://gumclone.vercel.app/',
+  },
+  {
+    title: 'Absensi SD', type: 'Attendance & reporting', image: attendance, color: '#d5d9f3',
+    description: 'I built a web and Android app for three sixth-grade classes. Teachers can scan QR codes for attendance and produce PDF report cards. The server limits access to each teacher’s own class.',
+    tools: 'Next.js, Prisma, PostgreSQL, Capacitor', repo: 'absen_sd', demo: 'https://absen-sd.vercel.app/',
+  },
+  {
+    title: 'LMS Ekskul TIK', type: 'Bilingual learning portal', image: lms, color: '#f6d5cf',
+    description: 'The ICT club’s learning portal brings QR check-in, quizzes and progress reports together. Students in grades five and six can switch between Indonesian and English.',
+    tools: 'Next.js, Prisma, PostgreSQL, GitHub Actions', repo: 'lms-ekskultik', demo: 'https://lms-ekskultik.vercel.app/',
+  },
+  {
+    title: 'Daftar Ekskul TIK', type: 'Club registration', image: registration, color: '#f7de9d',
+    description: 'Families can review the curriculum and register for the ICT club. I added a check for pending applications under the same phone number and gave staff Excel and PDF roster exports.',
+    tools: 'Next.js, React Hook Form, Zod, Prisma', repo: 'form-daftar-ekskulTIK', demo: 'https://form-daftar-ekskultik.vercel.app/',
+  },
+  {
+    title: 'KaDigi × KKA', type: 'Membership card generator', image: membership, color: '#bad5e8',
+    description: 'Students can make or look up their club membership card. A live preview lets them check their photo and details before saving a print-ready card.',
+    tools: 'Next.js, Prisma, Neon PostgreSQL, jsPDF', repo: 'form-kta', demo: 'https://form-kta-ekskul.vercel.app/',
   },
   {
     title: 'SDN 231 Sukaasih', type: 'School website', image: school, color: '#ffe6b3',
@@ -97,10 +145,7 @@ export const projects: Project[] = [
 ]
 
 export const archive = [
-  ['Attendance & learning', 'QR check-in and PDF report cards for three sixth-grade classes.', 'absen_sd'],
-  ['NextCBT', 'Timed exams that recover question order and answers after a refresh.', 'cbt-websdn231sukaasih'],
   ['VOCA', 'Sports club schedules, invoices and duplicate check-in prevention.', 'voca-web'],
-  ['LingoCerdas', '250 English activities across 50 chapters for grades five and six.', 'english-web'],
   ['IlanginLatar', 'Background removal that processes photos directly in the browser.', 'ilangin-latar'],
   ['MPLS', 'A 3D tour of seven school orientation stops built with Three.js.', 'mpls-2026'],
 ]

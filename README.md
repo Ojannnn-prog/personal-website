@@ -11,7 +11,8 @@ Run `npm run build` to create the static site in `dist/`. Preview it with `npx v
 
 - `src/app/portfolio.ts` contains contact details, profile URLs, the project gallery, additional GitHub repositories, skills and downloadable documents.
 - `src/app/App.tsx` contains the introduction, navigation, biography, experience and contact section.
-- `src/app/Work.tsx` provides category filters, project details and the PDF chooser.
+- `src/app/Work.tsx` provides category filters, grid and list views, live links, project details and the PDF chooser.
+- `src/app/motion.ts` uses GSAP and ScrollTrigger for the introduction, portrait switch, gallery and dialogs. The animations respect the visitor’s reduced motion preference.
 - `src/imports/resume/` contains the three original PDFs. Keep the file names when replacing them or update both the imports and the download names in `portfolio.ts`. Vite includes the documents in the production build.
 - `src/imports/fauzan.svg` is the header logo and browser icon. The larger illustration is `src/imports/fauzan.webp`. The original photograph remains separate.
 - `src/styles/theme.css` defines the layout and interactions. Fontsource packages serve the fonts locally.
