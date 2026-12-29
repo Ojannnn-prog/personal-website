@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <title>Fauzan Zahtiyar</title>
+  <g transform="rotate(-10 50 50)" stroke="#141318" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#2551ff" stroke-width="4" d="M17 79Q20 68 48 68T82 79L76 89Q48 104 21 88Z"/>
+    <path fill="#f6ae77" stroke-width="4" d="M17 47Q13 15 50 16Q87 15 83 48Q96 43 88 60L80 64Q74 82 51 87Q29 85 21 65Q9 63 10 53Q9 46 17 47Z"/>
+    <path fill="#ce7754" stroke="none" d="M79 50Q80 77 50 85L39 81Q69 80 74 52ZM45 59L43 68L51 67Z"/>
+    <path fill="#19171e" stroke-width="4" d="M18 52Q5 42 11 30L7 31Q8 19 20 14Q25 4 39 5Q49 0 63 7Q81 5 86 19Q98 30 83 51L78 49Q80 34 62 29Q53 26 50 15Q49 29 31 35Q18 40 21 51Z"/>
+    <path d="M16 30Q25 12 44 11Q23 19 22 30M55 11Q77 9 82 26Q77 18 67 18Q58 18 55 11" fill="#494553" stroke="none"/>
+    <path d="M27 45Q36 40 41 43M57 43Q63 40 71 44M41 73Q50 80 60 71" stroke-width="3.5" fill="none"/>
+    <g fill="#fff" fill-opacity=".16" stroke-width="4">
+      <circle cx="32" cy="56" r="14"/><circle cx="66" cy="56" r="14"/>
+      <path d="M46 54Q49 52 52 54"/>
+    </g>
+    <path d="M34 54v5M64 54v5" stroke-width="6"/>
+  </g>
+</svg>
