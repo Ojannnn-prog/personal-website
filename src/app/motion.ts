@@ -27,7 +27,7 @@ export function usePageMotion() {
         const accent = title.querySelector('em')
         if (wide && accent) reveal.from(accent, { clipPath: 'inset(-20% 110% -30% -20%)', duration: .6 }, .16)
       })
-      document.querySelectorAll('.impact li, .jobs article, .simulator, #skills dl > div, .email').forEach(row => {
+      document.querySelectorAll('.impact li, .jobs article, #skills dl > div, .email').forEach(row => {
         gsap.from(row, {
           scrollTrigger: { trigger: row, start: 'top 95%', once: true },
           y: wide ? 24 : 10, opacity: .3, duration: wide ? .6 : .34,

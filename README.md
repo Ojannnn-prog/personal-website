@@ -19,6 +19,6 @@ Run `npm run build` to create the static site in `dist/`. Preview it with `npx v
 
 ## Sources
 
-The weekly paperwork time saving (37%) and peak concurrent yearbook visitors (150+) come from the CV. School enrollment (500+ students) describes the school community. The attendance simulation multiplies a chosen number of students by school days, assuming one record per student per day. It uses no live attendance data.
+The weekly paperwork time saving (37%) and peak concurrent yearbook visitors (150+) come from the CV. School enrollment (500+ students) describes the school community.
 
 Engineering projects link to [GitHub](https://github.com/Ojannnn-prog). The design gallery uses Fauzan’s work from [Behance](https://www.behance.net/gallery/232181389/Portofolio). Experience and project outcomes come from the PDFs. The site links to [LinkedIn](https://www.linkedin.com/in/fauzanzahtiyar-dev/) and uses [fzahtiyar@gmail.com](mailto:fzahtiyar@gmail.com) for inquiries.

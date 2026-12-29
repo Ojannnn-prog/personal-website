@@ -119,34 +119,6 @@ function Hero() {
   )
 }
 
-function AttendanceSimulator() {
-  const [students, setStudents] = useState(500)
-  const [days, setDays] = useState(20)
-  const records = students * days
-  return (
-    <aside className="simulator" aria-labelledby="simulation-title">
-      <div>
-        <h3 id="simulation-title">Attendance simulation</h3>
-        <p>This example assumes one attendance record per student per school day. Adjust the sliders to estimate monthly volume.</p>
-        <small>Illustrative figures only. Actual usage may differ.</small>
-      </div>
-      <div className="scenario">
-        <label>Students <b>{students}</b>
-          <input type="range" min="1" max="500" aria-label="Students" value={students}
-            onChange={e => setStudents(e.currentTarget.valueAsNumber)} />
-        </label>
-        <label>School days <b>{days}</b>
-          <input type="range" min="1" max="25" aria-label="School days" value={days}
-            onChange={e => setDays(e.currentTarget.valueAsNumber)} />
-        </label>
-        <output aria-label="Projected attendance records">
-          {students} × {days} = <strong>{records.toLocaleString('en-US')}</strong> {records === 1 ? 'record' : 'records'}
-        </output>
-      </div>
-    </aside>
-  )
-}
-
 function Background() {
   return (
     <>
@@ -190,7 +162,6 @@ function Background() {
             <p>For Prav Coffee, I designed the wordmark, packaging and launch graphics. I adapted the lettering and crown for light and dark bags so the same mark would work on a shelf and in a social post.</p>
           </article>
         </div>
-        <AttendanceSimulator />
       </section>
       <section id="skills" className="wrap section split">
         <h2>Skills &amp; <em>tools.</em></h2>
