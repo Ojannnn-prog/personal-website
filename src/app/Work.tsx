@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
 import { ArrowUpRight, ChevronDown, Download, Github, LayoutGrid, List, X } from 'lucide-react'
-import { archive, documents, profiles, projects, type Project } from './portfolio'
+import { archive, documents, profiles, projects, type CaseStudy, type Project } from './portfolio'
 import { useGalleryMotion, useDialogMotion } from './motion'
 
 function Dialog({ title, onDismiss, children }: {
@@ -56,12 +56,29 @@ export function ResumeButton() {
   )
 }
 
-function ProjectDialog({ project, onDismiss }: { project: Project, onDismiss: () => void }) {
+function ProjectDialog({ project, onDismiss }: { project: CaseStudy, onDismiss: () => void }) {
+  const host = project.demo && (new URL(project.demo).hostname.endsWith('.vercel.app') ? 'Vercel' : 'GitHub Pages')
   return (
     <Dialog title={project.title} onDismiss={onDismiss}>
-      <img className="detail-image" src={project.image} width="1280" height="720" alt={project.type} />
-      <p className="description">{project.description}</p>
-      <p className="tools">{project.tools}</p>
+      <div className="case-lead">
+        {project.image && <img className="detail-image" src={project.image} width="1280" height="720" alt={project.type} />}
+        <div>
+          <span className="blue">{project.type}</span>
+          <p>{project.result}</p>
+        </div>
+      </div>
+      <div className="case-story">
+        <div><h3>{project.repo ? 'The problem' : 'The brief'}</h3><p>{project.brief}</p></div>
+        <div><h3>{project.repo ? 'What I built' : 'My approach'}</h3><p>{project.description}</p></div>
+      </div>
+      {project.check && <div className="case-check"><h3>How to check it</h3><p>{project.check}</p></div>}
+      <h3>{project.repo ? 'Tech stack' : 'Design decisions'}</h3>
+      <ul className="stack">
+        {project.stack.map(([name, role]) => (
+          <li key={name}><strong>{name}</strong><p>{role}</p></li>
+        ))}
+        {host && <li><strong>Deployment</strong><p>{host}</p></li>}
+      </ul>
       <div className="actions">
         {project.demo && <a className="button primary" href={project.demo} target="_blank" rel="noreferrer">Live site <ArrowUpRight size={18} /></a>}
         {project.repo
@@ -87,6 +104,11 @@ function ProjectEntry({ project, onOpen }: { project: Project, onOpen: () => voi
         aria-label={'Details for ' + project.title}>
         <span className="cover" style={{backgroundColor: project.color}}>
           <img src={project.image} alt="" width="960" height="540" loading="lazy" />
+          <span className="project-overlay" aria-hidden="true">
+            <span>{project.title}</span>
+            <span>{project.result}</span>
+            <span>View project <ArrowUpRight size={18} /></span>
+          </span>
         </span>
         <span className="caption">
           <strong>{project.title}</strong>
@@ -105,7 +127,7 @@ function ProjectEntry({ project, onOpen }: { project: Project, onOpen: () => voi
 export function Work() {
   const [filter, setFilter] = useState<Category>('Featured')
   const [list, setList] = useState(false)
-  const [current, setCurrent] = useState<Project | null>(null)
+  const [current, setCurrent] = useState<CaseStudy | null>(null)
   const webFilter = useRef<HTMLButtonElement>(null)
   const gallery = useRef<HTMLDivElement>(null)
   useGalleryMotion(gallery, filter, list)
@@ -138,6 +160,7 @@ export function Work() {
         {categories[filter].map(project => (
           <ProjectEntry key={project.title} project={project} onOpen={() => setCurrent(project)} />
         ))}
+        {list && <div className="list-preview" aria-hidden="true"><img alt="" /><span /></div>}
       </div>
       {filter === 'Featured' && (
         <button className="button outline-button all-apps" onClick={showAllApps}>See all {categories['Web apps'].length} web apps</button>
@@ -145,10 +168,14 @@ export function Work() {
       {filter !== 'Graphic design' && (
         <details className="archive">
           <summary>More on GitHub <ChevronDown /></summary>
-          {archive.map(([title, summary, repo]) => (
-            <a key={repo} href={profiles.GitHub + '/' + repo} target="_blank" rel="noreferrer">
-              <strong>{title}</strong><span>{summary}</span><ArrowUpRight size={20} />
-            </a>
+          {archive.map(item => (
+            <div key={item.repo} className="archive-row">
+              <button onClick={() => setCurrent(item)} aria-haspopup="dialog">
+                <strong>{item.title}</strong><span>{item.result}</span>
+              </button>
+              <a href={profiles.GitHub + '/' + item.repo} target="_blank" rel="noreferrer"
+                aria-label={'View ' + item.title + ' on GitHub'}><Github size={19} /><ArrowUpRight size={17} /></a>
+            </div>
           ))}
         </details>
       )}

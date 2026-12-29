@@ -5,7 +5,7 @@ import illustration from '../imports/fauzan.webp'
 import photo from '../imports/1783426278310_2.jpg.jpeg'
 import { email, profiles, skills } from './portfolio'
 import { ResumeButton, Work } from './Work'
-import { useIntroMotion, usePortraitMotion } from './motion'
+import { useIntroMotion, usePageMotion, usePortraitMotion } from './motion'
 
 const links = { projects: 'Work', about: 'About', experience: 'Experience', skills: 'Skills' }
 
@@ -36,6 +36,7 @@ function Header() {
 
   return (
     <header ref={header}>
+      <div className="scroll-progress" aria-hidden="true" />
       <div className="wrap masthead">
         <a className="brand" href="#home" onClick={() => setOpen(false)}>
           <img src={avatar} width="46" height="46" alt="" />
@@ -89,7 +90,7 @@ function Hero() {
               </svg>
             </em>
           </h1>
-          <p>I build full-stack web apps for schools and businesses. I also design brand identities and packaging.</p>
+          <p>I build software for the school where I work. My reporting tools cut the time we spend on weekly paperwork by 37%.</p>
           <div className="actions">
             <a className="button primary" href="#projects">View work <ArrowDown size={18} /></a>
             <ResumeButton />
@@ -118,6 +119,34 @@ function Hero() {
   )
 }
 
+function AttendanceSimulator() {
+  const [students, setStudents] = useState(500)
+  const [days, setDays] = useState(20)
+  const records = students * days
+  return (
+    <aside className="simulator" aria-labelledby="simulation-title">
+      <div>
+        <h3 id="simulation-title">Attendance simulation</h3>
+        <p>This example assumes one attendance record per student per school day. Adjust the sliders to estimate monthly volume.</p>
+        <small>Illustrative figures only. Actual usage may differ.</small>
+      </div>
+      <div className="scenario">
+        <label>Students <b>{students}</b>
+          <input type="range" min="1" max="500" aria-label="Students" value={students}
+            onChange={e => setStudents(e.currentTarget.valueAsNumber)} />
+        </label>
+        <label>School days <b>{days}</b>
+          <input type="range" min="1" max="25" aria-label="School days" value={days}
+            onChange={e => setDays(e.currentTarget.valueAsNumber)} />
+        </label>
+        <output aria-label="Projected attendance records">
+          {students} × {days} = <strong>{records.toLocaleString('en-US')}</strong> {records === 1 ? 'record' : 'records'}
+        </output>
+      </div>
+    </aside>
+  )
+}
+
 function Background() {
   return (
     <>
@@ -126,29 +155,42 @@ function Background() {
           <img src={photo} width="1024" height="1024" loading="lazy" alt="Black and white portrait of Fauzan Zahtiyar" />
           <div>
             <h2>About <em>me.</em></h2>
-            <p>I started in graphic design. Working at a primary school in Bandung gave me a reason to write software.</p>
-            <p>When teachers needed a faster way to record attendance, I built a QR check-in app. When my students finished their first websites, I made a gallery where their families could try them.</p>
-            <p>I’ve built a dozen school apps and counting. I’m also studying education at Universitas Terbuka and working with freelance clients on websites and brand identities.</p>
+            <p>Working in a school office means I use the tools I build.</p>
+            <p>I start with the way a job gets done. For attendance, scanning a QR code only solves the first step. Teachers still need to know who’s missing, keep each class separate and prepare reports at the end of the term.</p>
+            <p>I started in graphic design and still work with clients on websites and brand identities. I’m also studying education at Universitas Terbuka in Indonesia.</p>
             <ResumeButton />
           </div>
         </div>
       </section>
       <section id="experience" className="wrap section split">
-        <h2>Experience<span className="blue">.</span></h2>
+        <div className="impact-column">
+          <div className="impact">
+            <h2>Experience<span className="blue">.</span></h2>
+            <ul>
+              <li><strong>37%</strong> less time spent on weekly paperwork</li>
+              <li><strong>150+</strong> simultaneous visitors to Memori Esdeh on graduation day</li>
+              <li><strong>23</strong> websites and games published by my ICT club students</li>
+            </ul>
+          </div>
+        </div>
         <div className="jobs">
           <article>
             <small>Oct 2021 – Present</small>
             <h3>SDN 231 Sukaasih</h3>
             <strong>Administrative Staff &amp; Educational Technologist</strong>
-            <p>I built data entry and reporting tools that cut weekly paperwork time by 37%. I also teach the ICT club and manage the school’s social media.</p>
+            <p>I handle records and reporting for a primary school with over 500 students. I’ve built 12+ school apps, including internal data entry and reporting tools that reduced the time we spent on weekly paperwork.</p>
+            <p>For three sixth-grade classes, I connected QR attendance to class rosters and PDF reports. I wrote tests to check that teachers could only access their own classes and that the screens worked on phones.</p>
+            <p>I also mentored 40 ICT club students through their first web projects. We published 10 storefronts, 9 personal sites and 4 games in an online exhibition for families.</p>
           </article>
           <article>
             <small>Sep 2021 – Present</small>
             <h3>Freelance</h3>
             <strong>Front-end Developer &amp; Graphic Designer</strong>
-            <p>I turn Figma prototypes into responsive React sites and connect them to Node.js APIs and Firebase. My design work includes the logo, packaging and launch graphics for Prav Coffee.</p>
+            <p>I turn Figma layouts into responsive React interfaces with TypeScript and Tailwind CSS. I connect them to Node.js APIs or Firebase. For most web projects, I use Vercel to manage deployments and configure database connections.</p>
+            <p>For Prav Coffee, I designed the wordmark, packaging and launch graphics. I adapted the lettering and crown for light and dark bags so the same mark would work on a shelf and in a social post.</p>
           </article>
         </div>
+        <AttendanceSimulator />
       </section>
       <section id="skills" className="wrap section split">
         <h2>Skills &amp; <em>tools.</em></h2>
@@ -198,6 +240,16 @@ function Contact() {
 }
 
 export default function App() {
+  usePageMotion()
+  useEffect(() => {
+    const hash = window.location.hash
+    if (!hash) return
+    document.fonts.ready.then(() => {
+      if (window.location.hash === hash) {
+        document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+      }
+    })
+  }, [])
   return (
     <div id="home">
       <a className="skip" href="#main">Skip to content</a>

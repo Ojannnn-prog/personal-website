@@ -34,120 +34,281 @@ export const documents = [
   { label: 'Complete CV', detail: 'Work history, projects & training', pages: 2, url: cv, file: 'Fauzan_Zahtiyar_CV.pdf' },
 ]
 
-export type Project = {
+export type CaseStudy = {
   title: string
   type: string
-  image: string
-  color: string
+  image?: string
+  brief: string
   description: string
-  tools: string
-  featured?: boolean
+  result: string
+  check?: string
+  stack: [string, string][]
   repo?: string
   demo?: string
+}
+
+export type Project = CaseStudy & {
+  image: string
+  color: string
+  featured?: boolean
 }
 
 export const projects: Project[] = [
   {
     title: 'Memori Esdeh', type: 'Digital yearbook', image: memori, color: '#e3d6c0', featured: true,
-    description: 'On graduation day, the yearbook served 150+ visitors at once. Families could browse class photos, revisit a timeline of school events and leave a message in the guestbook.',
-    tools: 'JavaScript, CSS, Firestore', repo: 'memori-esdeh', demo: 'https://ojannnn-prog.github.io/memori-esdeh/',
+    brief: 'Graduates wanted a place to revisit their years together. Graduation day meant many families would open the same link at once.',
+    description: 'I arranged class memories along a timeline, added a photo archive and gave families a guestbook. I separated the static pages from the messages that visitors add.',
+    result: '150+ people visited the yearbook at the same time on graduation day.',
+    stack: [
+      ['HTML, CSS & JavaScript', 'The browser renders the timeline and handles album navigation.'],
+      ['Cloud Firestore', 'The guestbook reads and saves messages independently of the photo archive.'],
+    ],
+    repo: 'memori-esdeh', demo: 'https://ojannnn-prog.github.io/memori-esdeh/',
   },
   {
     title: 'Ekskul TIK', type: 'Student showcase', image: showcase, color: '#cbd8ff', featured: true,
-    description: 'I taught web development and digital literacy to 40 students. I built this searchable gallery so families could try their 23 projects, including ten storefronts, nine personal pages and four games.',
-    tools: 'Next.js, TypeScript, Tailwind CSS', repo: 'showcase-ekskul-tik', demo: 'https://exhibition-ekskultik.vercel.app/',
+    brief: 'I mentored 40 children in web development and digital literacy. Their families needed a way to find and try the projects they made in class.',
+    description: 'I built a searchable exhibition around the students’ own HTML pages. Each entry links to a working project, so a parent can play a game or browse a storefront.',
+    result: '23 published projects, including 10 storefronts, 9 personal pages and 4 games.',
+    check: 'Filter the exhibition to games. All four should open as playable projects from the gallery.',
+    stack: [
+      ['Next.js & TypeScript', 'A typed project catalog connects each listing to the original student work.'],
+      ['React & Tailwind CSS', 'Search and category filters update the gallery on phones and desktops.'],
+    ],
+    repo: 'showcase-ekskul-tik', demo: 'https://exhibition-ekskultik.vercel.app/',
   },
   {
     title: 'NextCBT', type: 'Online exams', image: exams, color: '#d2d9fa', featured: true,
-    description: 'I saved each student’s answers and randomized question order on the server so they could resume the same timed test after refreshing the page. Teachers can follow active sessions and export the scores.',
-    tools: 'Next.js, TypeScript, Prisma, Neon PostgreSQL', repo: 'cbt-websdn231sukaasih', demo: 'https://cbt-websdn231sukaasih.vercel.app/',
+    brief: 'Students needed to recover a timed exam after a page refresh without changing the question order or losing their answers.',
+    description: 'I shuffled questions on the server once per attempt and saved that order alongside the answers. I added automatic submission when time runs out, live monitoring for teachers and PDF score reports.',
+    result: 'Teachers can run tests of 5 to 50 questions and students can resume the same attempt.',
+    check: 'In a practice exam, answer two questions, wait for autosave and reload. The answers and question order should stay the same, and the timer should keep counting down.',
+    stack: [
+      ['Next.js & TypeScript', 'The server prepares each exam and the interface tracks time and answered questions.'],
+      ['Prisma & Neon PostgreSQL', 'Each attempt stores its question order and autosaved responses.'],
+      ['jsPDF', 'Teachers can export results for their records.'],
+    ],
+    repo: 'cbt-websdn231sukaasih', demo: 'https://cbt-websdn231sukaasih.vercel.app/',
   },
   {
     title: 'Erna & Andri', type: 'Wedding invitation', image: wedding, color: '#d7c7ed', featured: true,
-    description: 'I designed the invitation around a portrait of the couple. Guests open the cover to see the wedding details, with the date and names set in contrasting serif and script type.',
-    tools: 'Next.js, TypeScript, Framer Motion, Drizzle ORM', repo: 'undangan_digital_ErnaAndri', demo: 'https://wedding-of-ernaandri.vercel.app/',
+    brief: 'The couple wanted the personal feel of a printed invitation while collecting replies online.',
+    description: 'I designed a cover around their portrait and paired script lettering with a serif date. I connected personalized links to guest records and provided a general greeting for visitors without a named link.',
+    result: 'Guests can open a personalized invitation, confirm attendance and leave a message.',
+    stack: [
+      ['Next.js & TypeScript', 'Each invitation link resolves to the appropriate guest or a general welcome.'],
+      ['Framer Motion', 'The cover opens into the event details.'],
+      ['Drizzle & Neon PostgreSQL', 'Guest records, RSVP responses and wishes share a relational database.'],
+    ],
+    repo: 'undangan_digital_ErnaAndri', demo: 'https://wedding-of-ernaandri.vercel.app/',
   },
   {
     title: 'Prav Coffee', type: 'Visual identity & packaging', image: prav, color: '#d5e2e3', featured: true,
-    description: 'I paired a small crown with a serif wordmark and carried the black and gold palette from the logo to the coffee bags. I also designed the graphics for the launch.',
-    tools: 'Logo design, packaging, art direction',
+    brief: 'Prav Coffee needed a mark that worked on a bag of beans and in a small launch graphic.',
+    description: 'I set the name in serif capitals, placed a crown above the wordmark and tested light and dark combinations. I carried the same alignment and color contrast across the bag layouts.',
+    result: 'One visual identity across the logo, packaging and launch graphics.',
+    stack: [
+      ['Wordmark', 'A centered crown and serif letters keep the silhouette recognizable.'],
+      ['Packaging', 'Black, gold and ivory versions give the label contrast on different bags.'],
+    ],
   },
   {
-    title: 'Mari Tanya', type: 'AI chat assistant', image: assistant, color: '#c4c1d7', featured: true,
-    description: 'I streamed replies to the chat window as they arrived and gave each conversation its own history. Readers can switch threads in the sidebar without losing their place.',
-    tools: 'Next.js, TypeScript, OpenRouter, Web Streams API', repo: 'ai-chatbot', demo: 'https://mari-tanya-v1.vercel.app/',
+    title: 'Mari Tanya', type: 'AI chat assistant', image: assistant, color: '#c4c1d7',
+    brief: 'Long answers made the chat feel unresponsive. A second question on another topic also needed a separate history.',
+    description: 'I streamed each reply through a server route and updated the active conversation as text arrived. I kept each thread’s messages together and added a sidebar for moving between them.',
+    result: 'Replies appear as they arrive, with a separate history for each conversation.',
+    stack: [
+      ['React & TypeScript', 'The sidebar selects a conversation and the message pane renders its history.'],
+      ['Next.js & OpenRouter', 'A server route sends the conversation to the model provider.'],
+      ['Web Streams API', 'The response reaches the browser in chunks.'],
+    ],
+    repo: 'ai-chatbot', demo: 'https://mari-tanya-v1.vercel.app/',
   },
   {
     title: 'LingoCerdas', type: 'English learning app', image: english, color: '#c6e8d5',
-    description: 'I built 250 activities across 50 chapters for fifth and sixth graders. Students can look up a word as they go and come back to the lesson where they left off.',
-    tools: 'Next.js, Drizzle ORM, PostgreSQL, Free Dictionary API', repo: 'english-web', demo: 'https://lingocerdas.vercel.app/',
+    brief: 'Fifth and sixth graders needed a way to practice vocabulary, then use the same words in sentences.',
+    description: 'I organized lessons into 50 chapters with fill-in-the-blank exercises and sentence-building quizzes. I added word lookup inside the lesson and saved progress between visits.',
+    result: '250 activities across 50 chapters, with 100 lessons, 100 exercises and 50 quizzes.',
+    stack: [
+      ['Next.js & React', 'Lesson screens switch between reading, typing and arranging words.'],
+      ['Drizzle & Neon PostgreSQL', 'The app stores progress for each learner.'],
+      ['Free Dictionary API', 'Students can look up unfamiliar words without leaving the lesson.'],
+    ],
+    repo: 'english-web', demo: 'https://lingocerdas.vercel.app/',
   },
   {
     title: 'Gumclone', type: 'Digital storefront', image: shop, color: '#f6d3e0',
-    description: 'I designed a storefront for downloadable products. Each listing pairs a cover image with a short description, a price in rupiah and a button to add the item to the cart.',
-    tools: 'Next.js, Supabase, Zustand, Xendit', repo: 'gumclone', demo: 'https://gumclone.vercel.app/',
+    brief: 'A buyer should be able to compare digital products and see the cost in rupiah before opening the cart.',
+    description: 'I put the cover, contents, price and add button together on each listing. I carried the same high-contrast layout into the cart so people could review their selection.',
+    result: 'Shoppers can compare digital products and add them to a shared cart from the catalog.',
+    stack: [
+      ['Next.js & Supabase', 'The storefront connects the catalog and account screens to the backend.'],
+      ['Zustand', 'A shared cart state keeps selections and the item count in sync.'],
+      ['Xendit', 'The checkout uses a payment integration for digital orders.'],
+    ],
+    repo: 'gumclone', demo: 'https://gumclone.vercel.app/',
   },
   {
-    title: 'Absensi SD', type: 'Attendance & reporting', image: attendance, color: '#d5d9f3',
-    description: 'I built a web and Android app for three sixth-grade classes. Teachers can scan QR codes for attendance and produce PDF report cards. The server limits access to each teacher’s own class.',
-    tools: 'Next.js, Prisma, PostgreSQL, Capacitor', repo: 'absen_sd', demo: 'https://absen-sd.vercel.app/',
+    title: 'Absensi SD', type: 'Attendance & reporting', image: attendance, color: '#d5d9f3', featured: true,
+    brief: 'Teachers needed to record attendance and prepare report cards while keeping each class roster separate.',
+    description: 'I connected QR check-in, quizzes and PDF reports. The server checks each teacher’s class assignment. For quizzes, I check previous attempts and save the score in a single transaction to prevent duplicate rewards.',
+    result: 'Web and Android tools for 3 sixth-grade classes, with 10 automated tests for access and layout.',
+    check: 'When a teacher switches from the class list to a PDF report, the same class restrictions must apply. I test access with separate teacher roles.',
+    stack: [
+      ['Next.js & Prisma', 'Server-side checks limit teachers to their assigned classes.'],
+      ['PostgreSQL', 'A serializable transaction keeps the quiz history and reward decision together.'],
+      ['Capacitor & Playwright', 'Capacitor packages the Android app. Tests cover desktop Chrome and an emulated Pixel 7.'],
+    ],
+    repo: 'absen_sd', demo: 'https://absen-sd.vercel.app/',
   },
   {
     title: 'LMS Ekskul TIK', type: 'Bilingual learning portal', image: lms, color: '#f6d5cf',
-    description: 'The ICT club’s learning portal brings QR check-in, quizzes and progress reports together. Students in grades five and six can switch between Indonesian and English.',
-    tools: 'Next.js, Prisma, PostgreSQL, GitHub Actions', repo: 'lms-ekskultik', demo: 'https://lms-ekskultik.vercel.app/',
+    brief: 'The ICT club needed to connect who attended each session with what students learned.',
+    description: 'I built a portal where students can switch between Indonesian and English, check in with a QR code and take quizzes. Teachers can export progress reports for grades five and six.',
+    result: 'A bilingual portal connects attendance, quizzes and PDF progress reports.',
+    stack: [
+      ['Next.js & React', 'The portal presents the same coursework in two languages.'],
+      ['Prisma & PostgreSQL', 'Attendance and quiz records link to individual learners.'],
+      ['GitHub Actions', 'An automated workflow builds the Android app.'],
+    ],
+    repo: 'lms-ekskultik', demo: 'https://lms-ekskultik.vercel.app/',
   },
   {
     title: 'Daftar Ekskul TIK', type: 'Club registration', image: registration, color: '#f7de9d',
-    description: 'Families can review the curriculum and register for the ICT club. I added a check for pending applications under the same phone number and gave staff Excel and PDF roster exports.',
-    tools: 'Next.js, React Hook Form, Zod, Prisma', repo: 'form-daftar-ekskulTIK', demo: 'https://form-daftar-ekskultik.vercel.app/',
+    brief: 'When families sent the same registration twice, staff had to reconcile the lists before assigning club places.',
+    description: 'I put the curriculum beside the application form and checked each phone number against pending applications. Staff can export the roster directly from the registration records.',
+    result: 'One application form produces both an editable spreadsheet and a printable roster.',
+    check: 'If a family submits twice while the first application is pending, only one entry should appear on the roster for that phone number.',
+    stack: [
+      ['Next.js, React Hook Form & Zod', 'The form checks required fields and shows families what to correct.'],
+      ['Prisma & PostgreSQL', 'The server looks up pending applications before accepting a submission.'],
+      ['XLSX & jsPDF', 'Staff can download the roster as Excel or PDF.'],
+    ],
+    repo: 'form-daftar-ekskulTIK', demo: 'https://form-daftar-ekskultik.vercel.app/',
   },
   {
     title: 'KaDigi × KKA', type: 'Membership card generator', image: membership, color: '#bad5e8',
-    description: 'Students can make or look up their club membership card. A live preview lets them check their photo and details before saving a print-ready card.',
-    tools: 'Next.js, Prisma, Neon PostgreSQL, jsPDF', repo: 'form-kta', demo: 'https://form-kta-ekskul.vercel.app/',
+    brief: 'Membership cards have fixed dimensions. A misplaced photo or a long name can spoil a print run.',
+    description: 'I built a live preview around the dimensions of a physical card. Students can check their name and photo as they enter them, then look up their card again for a reprint.',
+    result: 'Students can preview and print a standard 85.6 × 54 mm membership card.',
+    stack: [
+      ['Next.js', 'The form and membership lookup share the same card layout.'],
+      ['Prisma & Neon PostgreSQL', 'The database keeps membership details available for reprints.'],
+      ['html-to-image & jsPDF', 'The preview becomes an image inside a card-sized PDF.'],
+    ],
+    repo: 'form-kta', demo: 'https://form-kta-ekskul.vercel.app/',
   },
   {
     title: 'SDN 231 Sukaasih', type: 'School website', image: school, color: '#ffe6b3',
-    description: 'I designed this site for a community of over 750 students and parents. Families can look up school programs, see student work and reach staff through two WhatsApp channels.',
-    tools: 'React, Vite', repo: 'website-sdn231sukaasih', demo: 'https://website-sdn231sukaasih.vercel.app/',
+    brief: 'The school needed a public reference for a community of over 750 students and parents.',
+    description: 'I organized the site around the questions families ask at the school office. Parents can explore programs, see examples of student work and choose the right contact for a follow-up.',
+    result: 'Families can reach staff through two WhatsApp channels from the school website.',
+    stack: [
+      ['React & React Router', 'Each school program has a route families can share directly.'],
+      ['Vite', 'The build bundles the interface and static assets for deployment.'],
+    ],
+    repo: 'website-sdn231sukaasih', demo: 'https://website-sdn231sukaasih.vercel.app/',
   },
   {
     title: 'SDNFlix', type: 'School video library', image: films, color: '#e7c7c0',
-    description: 'Staff can publish school films from Google Drive and YouTube through an admin panel. They can change categories and add videos without touching the site code.',
-    tools: 'JavaScript, Neon PostgreSQL', repo: 'sdnflix-web', demo: 'https://sdnflix-web.vercel.app/',
+    brief: 'School films were spread across Google Drive and YouTube. Families needed a single place to browse them.',
+    description: 'I built an admin panel where staff can add a video link and assign a category. The public library reads those entries and opens each video from its original host.',
+    result: 'Staff can publish and recategorize films without a code change or a second upload.',
+    stack: [
+      ['JavaScript', 'The catalog turns video links into embedded Drive and YouTube players.'],
+      ['Neon PostgreSQL', 'The admin panel and public library share the same film and category records.'],
+    ],
+    repo: 'sdnflix-web', demo: 'https://sdnflix-web.vercel.app/',
   },
   {
     title: 'Sertifikat Ekskul TIK', type: 'Certificate generator', image: certificates, color: '#bde6db',
-    description: 'I built a live preview for the ICT club’s certificates. Teachers can check each student’s name and class against the final layout before printing.',
-    tools: 'JavaScript, Node.js, Express', repo: 'sertifikat-tik-app', demo: 'https://sertifikat-tik-app.vercel.app/',
+    brief: 'Teachers had to edit a certificate layout for every child and keep track of which file belonged to which class.',
+    description: 'I connected the name and class fields to a live certificate preview. The export uses those same fields to name the file so teachers can sort a batch after printing.',
+    result: 'Teachers can check each certificate and export it in landscape A4 or F4.',
+    stack: [
+      ['Node.js & Express', 'The server delivers the form and certificate assets.'],
+      ['JavaScript & html2pdf.js', 'The browser updates the preview and creates the PDF at the selected paper size.'],
+    ],
+    repo: 'sertifikat-tik-app', demo: 'https://sertifikat-tik-app.vercel.app/',
   },
   {
     title: 'Poop Tracker', type: 'Personal health log', image: tracker, color: '#ffecbc',
-    description: 'A personal tracker with a playful visual style. I used large type, bold outlines and short Indonesian prompts to walk users through creating a profile and recording their habits.',
-    tools: 'HTML, CSS, JavaScript, Node.js', repo: 'poop-tracker', demo: 'https://poop-tracker-app-bice.vercel.app/',
+    brief: 'The daily check-in needed to be short enough to repeat and easy to review at the end of a month.',
+    description: 'I used short Indonesian prompts and large controls for daily entries. Each log belongs to a calendar date, so people can revisit a day or see a month of entries together.',
+    result: 'A daily log becomes a monthly chart and a downloadable PDF.',
+    stack: [
+      ['Vite & JavaScript', 'The interface handles check-ins and month selection.'],
+      ['Firebase Auth & Firestore', 'An anonymous account links each person to their dated entries.'],
+      ['Chart.js & html2pdf.js', 'The monthly view plots the entries and exports a report.'],
+    ],
+    repo: 'poop-tracker', demo: 'https://poop-tracker-app-bice.vercel.app/',
   },
   {
     title: 'School campaigns', type: 'Educational posters', image: campaigns, color: '#cee2d1',
-    description: 'I designed posters for school corridors on topics ranging from reducing plastic waste to preventing bullying. I used illustrations and short instructions so students could pick out an action at a glance.',
-    tools: 'Illustration, typography, print design',
+    brief: 'Children passing a corridor poster have only a moment to read it.',
+    description: 'I paired illustrated situations with short instructions and gave the main action the largest type on each poster.',
+    result: 'A series of school posters on reducing plastic waste and preventing bullying.',
+    stack: [
+      ['Illustration', 'Familiar scenes give children a way into each subject.'],
+      ['Print layout', 'The headline reads from a distance. Smaller tips reward a closer look.'],
+    ],
   },
   {
     title: 'School apparel', type: 'Clothing & merchandise', image: apparel, color: '#e1dcd2',
-    description: 'I designed shirts for school activities, adapting the lettering and graphics to different fabric colors and the space on the front and back of each shirt.',
-    tools: 'Apparel graphics, lettering, mockups',
+    brief: 'Each shirt color changed how easily students could read the lettering.',
+    description: 'I laid out the front and back separately, adjusted the contrast for each fabric color and checked how the graphics sat on a shirt mockup.',
+    result: 'Coordinated front and back graphics for school activity shirts.',
+    stack: [
+      ['Lettering', 'The size and spacing follow the available print area on each side.'],
+      ['Mockups', 'Color variations show how each graphic sits against the fabric.'],
+    ],
   },
   {
     title: 'Sukaasih on Instagram', type: 'Social media design', image: social, color: '#cfddf2',
-    description: 'I designed posts for school announcements, holidays and events. Each layout gives the date and subject enough room to stay readable in the Instagram feed.',
-    tools: 'Graphic design, social media, layout',
+    brief: 'Families scrolling through Instagram needed to spot important dates and school news on a small screen.',
+    description: 'I made the event name and date the first things a parent sees. For holiday posts I gave the illustration more room and kept the greeting short.',
+    result: 'A school Instagram series covering announcements, events and holidays.',
+    stack: [
+      ['Typography', 'Different type sizes separate the date, event name and supporting details.'],
+      ['Composition', 'Space around the main subject keeps the post legible in a phone feed.'],
+    ],
   },
 ]
 
-export const archive = [
-  ['VOCA', 'Sports club schedules, invoices and duplicate check-in prevention.', 'voca-web'],
-  ['IlanginLatar', 'Background removal that processes photos directly in the browser.', 'ilangin-latar'],
-  ['MPLS', 'A 3D tour of seven school orientation stops built with Three.js.', 'mpls-2026'],
+export const archive: CaseStudy[] = [
+  {
+    title: 'VOCA', type: 'Sports club management', repo: 'voca-web',
+    brief: 'Club staff needed to prevent conflicting bookings, full classes and repeat check-ins.',
+    description: 'I checked capacity and roster conflicts before enrollment. If a member scans twice for the same class on the same day, the app returns the original attendance record.',
+    result: 'Sports club schedules, QR attendance and printable invoices.',
+    check: 'Two scans for one member in the same session should count as one check-in. A scan for a different class should count separately.',
+    stack: [
+      ['Next.js', 'Staff manage sessions, rosters and QR check-ins.'],
+      ['Drizzle & Neon PostgreSQL', 'The server checks existing bookings and attendance records.'],
+      ['jsPDF', 'The billing view generates downloadable invoices.'],
+    ],
+  },
+  {
+    title: 'IlanginLatar', type: 'Image editor', repo: 'ilangin-latar',
+    brief: 'I wanted to cut a subject out of a photo while keeping the image on the user’s device.',
+    description: 'I cached the model for repeat visits and built a slider to inspect the original and cutout side by side before saving a transparent PNG.',
+    result: 'Background removal that processes photos directly in the browser.',
+    stack: [
+      ['Next.js & TypeScript', 'The editor connects file selection, comparison and export.'],
+      ['@imgly/background-removal', 'The ISNet model separates the subject from the background locally.'],
+    ],
+  },
+  {
+    title: 'MPLS', type: 'School orientation', repo: 'mpls-2026',
+    brief: 'New students needed an introduction to school life using photos from activities in 2024–2026.',
+    description: 'I arranged the events into seven stops. Each opens a gallery that students can browse on a phone before continuing the tour.',
+    result: 'A 3D tour of seven school orientation stops.',
+    stack: [
+      ['Vite & React', 'React coordinates the current stop and its photo gallery.'],
+      ['Three.js & React Three Fiber', 'The scene places interactive stops in 3D space.'],
+      ['GSAP', 'Transitions guide the visitor between stops.'],
+    ],
+  },
 ]
 
 export const skills = [
